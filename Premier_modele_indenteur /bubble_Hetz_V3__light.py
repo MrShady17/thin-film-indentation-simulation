@@ -42,7 +42,7 @@ Tn_max = 8.
 Tt_max = 10.
 Ts_max = 10.
 
-GIc =1E-3 # 1J/m²  on peut aller de 0.1J/m² à 100J/m²
+GIc =0.1E-3 # 1J/m²  on peut aller de 0.1J/m² à 100J/m²
 eta = 0.9
 
 #########################################################################
@@ -50,7 +50,7 @@ eta = 0.9
 #########################################################################
 
 step_time = 0.02
-mass_dt = 3.e-6
+mass_dt = 1.e-6
 #visc = 0.488 -- on ne voit pas les cordons 
 visc = 0.1 #-- on voit les cordons
 #visc = 0.025 -- trop de vibrations
