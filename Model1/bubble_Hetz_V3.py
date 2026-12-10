@@ -5,7 +5,7 @@ Created on Thu Jun 25 15:48:12 2026
 
 @author: gparry
 """
-# -*- coding: mbcs -*-
+# -*- coding: mbcs -*-o,de,t
 from __future__ import division
 from math import pi, tan, sin, cos
 
