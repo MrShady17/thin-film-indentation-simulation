@@ -42,7 +42,7 @@ Tn_max = 8.
 Tt_max = 10.
 Ts_max = 10.
 
-GIc = 0.1E-3
+GIc =1E-3 # 1J/m²  on peut aller de 0.1J/m² à 100J/m²
 eta = 0.9
 
 #########################################################################
@@ -61,6 +61,9 @@ visc = 0.1 #-- on voit les cordons
 
 sigma0 = 1200.0
 #sigma0 = 800.
+
+#indent = 0.003       # mm
+indent = 0.0015 
 
 
 # Geometry (mm)
@@ -96,8 +99,7 @@ y_ind = 0.5*Ly
 
 z_ind = hs + hf + R_ind + 0.001
 
-#indent = 0.003       # mm
-indent = 0.0015   
+  
 
 
 #########################################################################
@@ -911,7 +913,7 @@ f.write('RP_INDENTER, 4, 6\n')   # UR1, UR2, UR3 = 0
 # FIELD OUTPUT
 #########################################################################
 
-f.write('*Output, field, time interval=2.5e-5\n')
+f.write('*Output, field, time interval=%e\n' % (step_time/150.))
 
 f.write('*Node Output\n')
 f.write('A, RF, U, V\n')

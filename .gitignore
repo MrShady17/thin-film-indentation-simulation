@@ -25,6 +25,8 @@
 *.SMAFocus
 *.SMAManifest
 *.SMARes
+*.simdir
+
 
 # --- Abaqus : journaux de CAE ---
 *.jnl
