@@ -49,9 +49,8 @@ eta = 0.9
 # EXPLICIT PARAMETERS
 #########################################################################
 
-step_time = 0.02     # duree du step (s) ; chargement fini a 0.004 s (avant : 0.1)
-mass_dt = 5.e-6      # increment impose par le mass scaling (avant : 1.e-6)
-n_frames = 100       # nombre d'etats ecrits dans l'ODB (avant : 4000)
+step_time = 0.02
+mass_dt = 1.e-6
 #visc = 0.488 -- on ne voit pas les cordons 
 visc = 0.1 #-- on voit les cordons
 #visc = 0.025 -- trop de vibrations
@@ -110,9 +109,7 @@ z_ind = hs + hf + R_ind + 0.001
 #a0 = 0.004           # 4 µm blister width
 a0 = 0.008           
 
-# Interrupteur du defaut initial (decollement + bosse geometrique)
-# False : film parfaitement colle et plan ; True : defaut circulaire de rayon a0/2
-DEFAUT = False
+DEFAUT = False   # True pour remettre le défaut circulaire
 
 #########################################################################
 # INITIAL SQUARE DEBOND LOCATION
@@ -847,7 +844,7 @@ f.write('0.06, 1.2\n')
 #########################################################################
 # MASS SCALING
 #########################################################################
-f.write('*Fixed Mass Scaling, type=BELOW MIN, dt=%e\n'
+f.write('*Variable Mass Scaling,frequency=10, type=BELOW MIN, dt=%e\n'
         % mass_dt)
 
 
@@ -920,10 +917,10 @@ f.write('RP_INDENTER, 4, 6\n')   # UR1, UR2, UR3 = 0
 # FIELD OUTPUT
 #########################################################################
 
-f.write('*Output, field, number interval=%d\n' % n_frames)
+f.write('*Output, field, time interval=2.5e-5\n')
 
 f.write('*Node Output\n')
-f.write('RF, U\n')
+f.write('A, RF, U, V\n')
 
 f.write('*Element Output, directions=YES\n')
 f.write('S\n')
@@ -931,17 +928,14 @@ f.write('S\n')
 f.write('*Contact Output\n')
 f.write('CSTRESS, CDISP, CSDMG,CPRESS\n')
 
+f.write('*Node Output, nset=RP_INDENTER\n')
+f.write('U, RF\n')
 
 
 
 
 
 f.write('*Output, history, variable=PRESELECT\n')
-
-# courbe force-deplacement de l'indenteur (leger, peut etre frequent)
-f.write('*Output, history, time interval=%e\n' % (step_time / 1000.))
-f.write('*Node Output, nset=RP_INDENTER\n')
-f.write('U3, RF3\n')
 
 #########################################################################
 # END STEP
@@ -957,3 +951,9 @@ f.close()
 
 print 'test_shorter.inp written'
 print 'Delta T =', deltaT()
+
+
+
+
+
+
