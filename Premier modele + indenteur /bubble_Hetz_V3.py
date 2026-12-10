@@ -62,6 +62,8 @@ visc = 0.1 #-- on voit les cordons
 sigma0 = 1200.0
 #sigma0 = 800.
 
+#indent = 0.003       # mm
+indent = 0.0015 
 
 # Geometry (mm)
 hf = 45.E-6
@@ -95,9 +97,7 @@ y_ind = 0.5*Ly
 #
 
 z_ind = hs + hf + R_ind + 0.001
-
-#indent = 0.003       # mm
-indent = 0.0015   
+  
 
 
 #########################################################################
