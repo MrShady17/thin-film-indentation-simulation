@@ -917,7 +917,7 @@ f.write('RP_INDENTER, 4, 6\n')   # UR1, UR2, UR3 = 0
 # FIELD OUTPUT
 #########################################################################
 
-f.write('*Output, field, time interval=2.5e-5\n')
+f.write('*Output, field, number interval=100\n')
 
 f.write('*Node Output\n')
 f.write('A, RF, U, V\n')
