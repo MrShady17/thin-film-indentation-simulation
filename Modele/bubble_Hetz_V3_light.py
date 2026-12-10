@@ -9,6 +9,11 @@ Created on Thu Jun 25 15:48:12 2026
 from __future__ import division
 from math import pi, tan, sin, cos
 
+import sys
+
+sigma0  = float(sys.argv[1])   # MPa
+indent  = float(sys.argv[2])   # mm
+jobname = sys.argv[3]
 
 
 #########################################################################
@@ -59,11 +64,11 @@ visc = 0.1 #-- on voit les cordons
 # TARGET RESIDUAL STRESS (MPa)
 #########################################################################
 
-sigma0 = 1200.0
+#sigma0 = 1400.0
 #sigma0 = 800.
 
 #indent = 0.003       # mm
-indent = 0.0015 
+#indent = 0.0015 
 
 
 # Geometry (mm)
@@ -330,14 +335,6 @@ print 'film nodes =', len(nodes_film)
 RP_IND = nid
 nid += 1
 
-
-
-
-
-
-
-
-
 #########################################################################
 # SUBSTRATE ELEMENTS
 #########################################################################
@@ -402,8 +399,6 @@ print 'film elements =', len(elems_film)
 
 
 #-----------------------------
-
-
 
 
 
@@ -536,11 +531,15 @@ def write_list(fid, values):
 # WRITE INP
 #########################################################################
 
-f = open('test_mesh.inp', 'w')
+# f = open('test_mesh.inp', 'w')
+
+# f.write('*Heading\n')
+# f.write('Test mesh\n')
+
+f = open(jobname + '.inp', 'w')
 
 f.write('*Heading\n')
-f.write('Test mesh\n')
-
+f.write(jobname + '\n')
 #########################################################################
 # NODES
 #########################################################################
@@ -922,22 +921,21 @@ f.write('*Element Output, directions=YES\n')
 f.write('S\n')
 
 f.write('*Contact Output\n')
-f.write('CSTRESS, CDISP, CSDMG,CPRESS\n')
+f.write('CSTRESS, CDISP, CSDMG\n')
 
 f.write('*Node Output, nset=RP_INDENTER\n')
 f.write('U, RF\n')
 
-
-
-
-
 f.write('*Output, history, variable=PRESELECT\n')
+
+
 
 #########################################################################
 # END STEP
 #########################################################################
 
 f.write('*End Step\n')
+
 
 #########################################################################
 # CLOSE FILE

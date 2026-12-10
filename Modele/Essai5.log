@@ -1,0 +1,22 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB Essai5
+Abaqus 2020
+Abaqus License Manager checked out the following licenses:
+Abaqus/Explicit checked out 5 tokens from Flexnet server v-licence3.minatec.grenoble-inp.fr.
+<24 out of 160 licenses remain available>.
+Begin Analysis Input File Processor
+Thu Dec 10 10:03:00 2026
+Run pre
+Thu Dec 10 10:03:05 2026
+End Analysis Input File Processor
+Begin Abaqus/Explicit Packager
+Thu Dec 10 10:03:05 2026
+Run package
+Thu Dec 10 10:03:13 2026
+End Abaqus/Explicit Packager
+Begin Abaqus/Explicit Analysis
+Thu Dec 10 10:03:13 2026
+Run explicit
+Thu Dec 10 10:14:46 2026
+End Abaqus/Explicit Analysis
+Abaqus JOB Essai5 COMPLETED
